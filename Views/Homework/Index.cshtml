@@ -1,0 +1,21 @@
+@model List<HomeworkViewModel>
+@{
+    ViewData["Title"] = "Домашние задания";
+}
+
+<h2 class="mb-3">Домашние задания</h2>
+<div class="row g-3">
+@foreach (var item in Model)
+{
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">@item.Subject</h5>
+                <h6 class="card-subtitle mb-2 text-muted">@item.LessonDate.ToShortDateString() · @item.SchoolClass</h6>
+                <p class="card-text">@item.Description</p>
+                <small class="text-muted">Учитель: @item.Teacher</small>
+            </div>
+        </div>
+    </div>
+}
+</div>

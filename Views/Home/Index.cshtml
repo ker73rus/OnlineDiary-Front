@@ -1,0 +1,39 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="p-4 mb-4 bg-light rounded-3 shadow-sm">
+    <h1 class="display-6">Добро пожаловать, @Model.FullName</h1>
+    <p class="lead mb-0">Роль в системе: <strong>@Model.Role</strong></p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>Расписание</h5>
+                <p>Просмотр уроков по дням недели и кабинетам.</p>
+                <a asp-controller="Schedule" asp-action="Index" class="btn btn-outline-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>Оценки</h5>
+                <p>Просмотр текущей успеваемости ученика.</p>
+                <a asp-controller="Grades" asp-action="Index" class="btn btn-outline-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>Домашние задания</h5>
+                <p>Список домашних заданий по предметам.</p>
+                <a asp-controller="Homework" asp-action="Index" class="btn btn-outline-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+</div>

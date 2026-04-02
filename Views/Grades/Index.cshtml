@@ -1,0 +1,29 @@
+@model List<GradeViewModel>
+@{
+    ViewData["Title"] = "Оценки";
+}
+
+<h2 class="mb-3">Оценки</h2>
+<table class="table table-striped table-bordered shadow-sm">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Предмет</th>
+            <th>Оценка</th>
+            <th>Учитель</th>
+            <th>Комментарий</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Date.ToShortDateString()</td>
+            <td>@item.Subject</td>
+            <td><span class="badge bg-success">@item.Value</span></td>
+            <td>@item.Teacher</td>
+            <td>@item.Comment</td>
+        </tr>
+    }
+    </tbody>
+</table>

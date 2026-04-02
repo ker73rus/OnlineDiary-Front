@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Администрирование";
+    var users = ViewBag.Users as List<UserViewModel> ?? new();
+    var subjects = ViewBag.Subjects as List<SubjectViewModel> ?? new();
+}
+
+<h2 class="mb-4">Панель администратора</h2>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Пользователи</h4>
+                <table class="table table-sm table-bordered mt-3">
+                    <thead>
+                        <tr>
+                            <th>ФИО</th>
+                            <th>Email</th>
+                            <th>Роль</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var user in users)
+                    {
+                        <tr>
+                            <td>@user.FullName</td>
+                            <td>@user.Email</td>
+                            <td>@user.Role</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Предметы</h4>
+                <ul class="list-group mt-3">
+                    @foreach (var subject in subjects)
+                    {
+                        <li class="list-group-item">@subject.Name</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
